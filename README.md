@@ -68,3 +68,6 @@ CREATE DATABASE delivery_db;
 
 ## Notes
 The included records are fictional sample data for educational and testing purposes. Delivery duration and delay thresholds are defined in the business-analysis queries. The project does not connect to live GPS, maps, payment gateways, or courier mobile applications.
+=======
+# Delivery-Service-Management-System
+33aea542417aff29ac0ab8a47831caa52a487813
