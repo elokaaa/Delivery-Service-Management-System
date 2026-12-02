@@ -1,0 +1,7 @@
+﻿metric,value
+total_orders,12
+completed_deliveries,10
+late_completed_deliveries,4
+late_percent_completed,40.0
+average_rating,4.1
+average_delivery_minutes,170.0
