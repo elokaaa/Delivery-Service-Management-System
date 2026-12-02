@@ -1,29 +1,64 @@
 # Delivery Service Management System
-**CASE 07 — Жеткізу қызметі**
 
-A PostgreSQL database project for an urban courier and express delivery service.
+**CASE 07 — Система управления службой доставки**
 
-## Project scope
-The system supports customer and address management, order intake, courier and vehicle assignment, delivery-zone pricing, delivery status tracking, payments, courier shifts, customer feedback, and delivery issue recording.
+Учебный проект по проектированию и разработке реляционной базы данных для городской службы курьерской доставки.
 
-## Technology
-- PostgreSQL 14+
-- SQL (DDL, DML, joins, aggregation, CASE expressions)
-- CSV query-result examples
+## О проекте
 
-## Repository structure
+Проект представляет собой базу данных для управления основными бизнес-процессами службы доставки. Система позволяет хранить информацию о клиентах, адресах, заказах, курьерах, транспортных средствах, платежах и доставках.
+
+Основная цель проекта — разработать структурированную базу данных PostgreSQL, обеспечить целостность данных и продемонстрировать применение SQL для решения практических бизнес-задач.
+
+## Основные возможности
+
+- Управление данными клиентов и адресов.
+- Регистрация и обработка заказов.
+- Назначение курьеров и транспортных средств.
+- Управление зонами доставки и стоимостью услуг.
+- Отслеживание статусов доставки.
+- Учёт платежей и смен курьеров.
+- Хранение отзывов клиентов.
+- Регистрация проблем и инцидентов при доставке.
+- Анализ данных с помощью SQL-запросов.
+
+## ER-диаграмма базы данных
+
+ER-диаграмма (Entity-Relationship Diagram) отображает структуру базы данных, основные сущности и связи между таблицами.
+
+![ER-диаграмма базы данных](docs/erd.png)
+
+## Используемые технологии
+
+| Технология | Назначение |
+|---|---|
+| PostgreSQL 14+ | Система управления базами данных |
+| SQL | Создание таблиц и работа с данными |
+| DDL | Определение структуры базы данных |
+| DML | Добавление и изменение данных |
+| JOIN | Объединение таблиц |
+| GROUP BY | Группировка и анализ данных |
+| CASE | Условная логика в запросах |
+| CSV | Хранение результатов запросов |
+
+## Структура проекта
+
 ```text
 delivery-service-management-system/
+│
 ├── README.md
+│
 ├── docs/
 │   ├── project_brief.md
 │   ├── database_documentation.md
 │   ├── erd.png
 │   └── final_report.pdf
+│
 ├── database/
 │   ├── 01_create_tables.sql
 │   ├── 02_insert_data.sql
 │   └── 03_constraints.sql
+│
 ├── queries/
 │   ├── 01_basic_queries.sql
 │   ├── 02_filtering.sql
@@ -31,43 +66,80 @@ delivery-service-management-system/
 │   ├── 04_joins.sql
 │   ├── 05_case_update_delete.sql
 │   └── 06_business_analysis.sql
+│
 ├── results/
 │   ├── query_results/
 │   └── analysis_summary.md
+│
 └── presentation/
     └── final_presentation.pdf
 ```
 
-## Run the project
-Run the scripts in this order in pgAdmin or `psql`:
+## Установка и запуск
 
-1. `database/01_create_tables.sql`
-2. `database/02_insert_data.sql`
-3. `database/03_constraints.sql`
-4. Execute the query files in `queries/`.
+Для запуска проекта необходимы:
 
-Example:
-```bash
-psql -U postgres -d delivery_db -f database/01_create_tables.sql
-psql -U postgres -d delivery_db -f database/02_insert_data.sql
-psql -U postgres -d delivery_db -f database/03_constraints.sql
-```
+- PostgreSQL версии 14 или выше.
+- pgAdmin 4 или терминал `psql`.
 
-Create the database first:
+### Шаг 1. Создание структуры базы данных
+
+Выполните SQL-файл:
+
 ```sql
-CREATE DATABASE delivery_db;
+database/01_create_tables.sql
 ```
 
-## Main business questions
-- What is the average delivery duration?
-- Which couriers complete the most deliveries?
-- What percentage of orders are delayed?
-- Which delivery zones generate the most demand?
-- How much revenue is collected by payment method?
-- What is the customer feedback rating by courier?
+### Шаг 2. Добавление данных
 
-## Notes
-The included records are fictional sample data for educational and testing purposes. Delivery duration and delay thresholds are defined in the business-analysis queries. The project does not connect to live GPS, maps, payment gateways, or courier mobile applications.
-=======
-# Delivery-Service-Management-System
-33aea542417aff29ac0ab8a47831caa52a487813
+```sql
+database/02_insert_data.sql
+```
+
+### Шаг 3. Добавление ограничений
+
+```sql
+database/03_constraints.sql
+```
+
+### Шаг 4. Выполнение SQL-запросов
+
+После создания и заполнения базы данных выполните запросы из папки `queries/`.
+
+Рекомендуемый порядок:
+
+1. `01_basic_queries.sql`
+2. `02_filtering.sql`
+3. `03_aggregation.sql`
+4. `04_joins.sql`
+5. `05_case_update_delete.sql`
+6. `06_business_analysis.sql`
+
+## Аналитическая часть
+
+В проекте представлены SQL-запросы для анализа работы службы доставки:
+
+- Получение и фильтрация данных.
+- Агрегация и группировка информации.
+- Объединение связанных таблиц.
+- Использование условных выражений CASE.
+- Анализ заказов и деятельности курьеров.
+- Решение практических бизнес-задач.
+
+Результаты выполнения запросов и аналитические материалы находятся в папке `results/`.
+
+## Документация и материалы
+
+Дополнительные материалы проекта:
+
+- `docs/database_documentation.md` — документация базы данных.
+- `docs/project_brief.md` — описание проекта.
+- `docs/erd.png` — ER-диаграмма.
+- `docs/final_report.pdf` — итоговый отчёт.
+- `presentation/final_presentation.pdf` — презентация проекта.
+
+---
+
+**Проект:** CASE 07 — Система управления службой доставки  
+**СУБД:** PostgreSQL  
+**Тип проекта:** Database Design & SQL Analytics
